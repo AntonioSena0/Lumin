@@ -402,13 +402,7 @@ const enStrings = <String, String>{
   'Estes Termos deverão observar a legislação brasileira aplicável, incluindo a Lei nº 13.709/2018 (Lei Geral de Proteção de Dados Pessoais), a Lei nº 12.965/2014 (Marco Civil da Internet) e a legislação de proteção e defesa do consumidor.':
       'These Terms are governed by applicable Brazilian law, including Law No. 13,709/2018 (General Personal Data Protection Law), Law No. 12,965/2014 (Brazilian Internet Civil Framework) and consumer protection law.',
   '1. Identificação do controlador': '1. Controller identification',
-  '[NOME DA EQUIPE/EMPRESA]': '[TEAM/COMPANY NAME]',
   'Controlador:': 'Controller:',
-  '[E-MAIL DE CONTATO]': '[CONTACT EMAIL]',
-  '[NOME OU CONTATO, SE APLICÁVEL]': '[NAME OR CONTACT, IF APPLICABLE]',
-  'Encarregado:': 'Data Protection Officer:',
-  'Os campos acima deverão ser preenchidos com os dados oficiais responsáveis pelo aplicativo antes de sua publicação.':
-      "The fields above must be filled in with the app's official responsible parties before publication.",
   '2. Dados que poderão ser tratados': '2. Data that may be processed',
   'nome, e-mail e informações necessárias à autenticação.': 'name, email and information required for authentication.',
   'Dados de cadastro:': 'Registration data:',
@@ -451,8 +445,8 @@ const enStrings = <String, String>{
   'Nos termos da LGPD, o titular poderá, conforme aplicável, solicitar confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados em hipóteses previstas, informações sobre compartilhamento, portabilidade, revogação do consentimento e outros direitos estabelecidos em lei.':
       'Under the LGPD, the data subject may, as applicable, request confirmation that processing exists, access, correction, anonymization, blocking or deletion of data in the cases provided, information about sharing, portability, withdrawal of consent and other rights established by law.',
   '9. Solicitação de direitos': '9. Rights requests',
-  'Solicitações relacionadas aos dados pessoais poderão ser encaminhadas para [E-MAIL DE PRIVACIDADE]. Poderão ser solicitadas informações adicionais para confirmar a identidade do titular e proteger os dados contra acesso por terceiros.':
-      "Requests related to personal data may be sent to [PRIVACY EMAIL]. Additional information may be requested to confirm the data subject's identity and protect the data against third-party access.",
+  'Solicitações relacionadas aos dados pessoais poderão ser encaminhadas para lumintranslateapp@gmail.com. Poderão ser solicitadas informações adicionais para confirmar a identidade do titular e proteger os dados contra acesso por terceiros.':
+      "Requests related to personal data may be sent to lumintranslateapp@gmail.com. Additional information may be requested to confirm the data subject's identity and protect the data against third-party access.",
   '10. Exclusão e retenção': '10. Deletion and retention',
   'Os dados deverão ser mantidos pelo período necessário para cumprir as finalidades informadas, respeitadas obrigações legais e demais hipóteses de conservação previstas na legislação. Quando aplicável, o usuário poderá solicitar a exclusão de sua conta e dos dados tratados com base em consentimento, observadas as exceções legais.':
       'Data must be kept for the period necessary to fulfill the stated purposes, respecting legal obligations and other retention cases provided by law. When applicable, the user may request deletion of their account and of data processed based on consent, subject to legal exceptions.',
@@ -467,10 +461,6 @@ const enStrings = <String, String>{
       'This Policy may be updated to reflect changes in the app, infrastructure, providers, purposes of processing or the law. The date of the last update will be shown at the beginning of the document.',
   '14. Contato': '14. Contact',
   'Lumin': 'Lumin',
-  '[E-MAIL]': '[EMAIL]',
-  '[NOME OU CONTATO]': '[NAME OR CONTACT]',
-  'Responsável/Encarregado:': 'Responsible party/DPO:',
-  '[SITE, SE HOUVER]': '[WEBSITE, IF ANY]',
   'Site:': 'Website:',
   'Referências legais e institucionais': 'Legal and institutional references',
   'Lei nº 13.709/2018 — Lei Geral de Proteção de Dados Pessoais (LGPD), texto oficial compilado da Presidência da República.':

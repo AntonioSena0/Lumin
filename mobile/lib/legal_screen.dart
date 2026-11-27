@@ -277,12 +277,8 @@ const List<_Section> _termsSections = [
 
 const List<_Section> _privacySections = [
   _Section('1. Identificação do controlador', [
-    _Block('[NOME DA EQUIPE/EMPRESA]', lead: 'Controlador:'),
-    _Block('[E-MAIL DE CONTATO]', lead: 'E-mail:'),
-    _Block('[NOME OU CONTATO, SE APLICÁVEL]', lead: 'Encarregado:'),
-    _Block(
-      'Os campos acima deverão ser preenchidos com os dados oficiais responsáveis pelo aplicativo antes de sua publicação.',
-    ),
+    _Block('Lumin', lead: 'Controlador:'),
+    _Block('lumintranslateapp@gmail.com', lead: 'E-mail:'),
   ]),
   _Section('2. Dados que poderão ser tratados', [
     _Block(
@@ -344,7 +340,7 @@ const List<_Section> _privacySections = [
   ]),
   _Section('9. Solicitação de direitos', [
     _Block(
-      'Solicitações relacionadas aos dados pessoais poderão ser encaminhadas para [E-MAIL DE PRIVACIDADE]. Poderão ser solicitadas informações adicionais para confirmar a identidade do titular e proteger os dados contra acesso por terceiros.',
+      'Solicitações relacionadas aos dados pessoais poderão ser encaminhadas para lumintranslateapp@gmail.com. Poderão ser solicitadas informações adicionais para confirmar a identidade do titular e proteger os dados contra acesso por terceiros.',
     ),
   ]),
   _Section('10. Exclusão e retenção', [
@@ -369,9 +365,8 @@ const List<_Section> _privacySections = [
   ]),
   _Section('14. Contato', [
     _Block('Lumin'),
-    _Block('[E-MAIL]', lead: 'E-mail:'),
-    _Block('[NOME OU CONTATO]', lead: 'Responsável/Encarregado:'),
-    _Block('[SITE, SE HOUVER]', lead: 'Site:'),
+    _Block('lumintranslateapp@gmail.com', lead: 'E-mail:'),
+    _Block('https://lumin-translate-app.vercel.app/', lead: 'Site:'),
   ]),
 ];
 
