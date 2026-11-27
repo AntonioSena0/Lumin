@@ -68,43 +68,16 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Future<void> signInWithGoogle() async {
-    if (!GoogleAuthService.isConfigured) {
-      setState(() => error = tr('Login social ainda não configurado neste build.'));
-      return;
-    }
     setState(() {
       loadingGoogle = true;
       error = null;
     });
-    try {
-      final result = await GoogleAuthService.login();
-      if (!mounted) return;
-      if (result.loggedIn) {
-        goHome();
-        return;
-      }
-      final pending = result.pending;
-      if (pending == null) {
-        setState(() => error = tr('Não foi possível entrar com o Google.'));
-        return;
-      }
-      final created = await Navigator.of(context).push<bool>(
-        MaterialPageRoute(
-          builder: (_) => GoogleRegisterScreen(pending: pending),
-        ),
-      );
-      if (!mounted) return;
-      if (created == true) {
-        goHome();
-      } else {
-        setState(() => error = tr('Cadastro com Google cancelado.'));
-      }
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => error = t('Falha no login social: $e', 'Social sign-in failed: $e'));
-    } finally {
-      if (mounted) setState(() => loadingGoogle = false);
-    }
+    final message = await continueWithGoogle(context);
+    if (!mounted) return;
+    setState(() {
+      loadingGoogle = false;
+      error = message;
+    });
   }
 
   @override

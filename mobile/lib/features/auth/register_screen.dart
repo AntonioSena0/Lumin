@@ -2,6 +2,8 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:mobile/core/theme/lumin_colors.dart';
 import 'package:mobile/legal_screen.dart';
+import 'package:mobile/features/auth/auth_scaffold.dart';
+import 'package:mobile/features/auth/google_auth.dart';
 import 'package:mobile/features/auth/login_screen.dart';
 import 'package:mobile/features/auth/verify_screen.dart';
 import 'package:mobile/features/level_test/level_test_screen.dart';
@@ -41,6 +43,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   bool obscurePassword = true;
   bool obscureConfirm = true;
   bool acceptedTerms = false;
+  bool loadingGoogle = false;
 
   late final TapGestureRecognizer _termsTap;
   late final TapGestureRecognizer _privacyTap;
@@ -176,6 +179,19 @@ class _RegisterScreenState extends State<RegisterScreen> {
     } else {
       Navigator.of(context).pop();
     }
+  }
+
+  Future<void> signUpWithGoogle() async {
+    setState(() {
+      loadingGoogle = true;
+      error = null;
+    });
+    final message = await continueWithGoogle(context);
+    if (!mounted) return;
+    setState(() {
+      loadingGoogle = false;
+      error = message;
+    });
   }
 
   void goToLogin() {
@@ -379,6 +395,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                   ),
                                 ),
                               ),
+                              if (first) ...[
+                                const SizedBox(height: 22),
+                                GoogleSection(
+                                  onTap: loadingGoogle ? () {} : signUpWithGoogle,
+                                ),
+                              ],
                               const Spacer(),
                               const SizedBox(height: 12),
                               Center(

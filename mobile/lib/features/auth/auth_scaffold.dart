@@ -90,40 +90,7 @@ class AuthScaffold extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 22),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: LuminColors.panelLight,
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 10),
-                              child: Text(
-                                tr('ou continue com'),
-                                style: TextStyle(
-                                  color: LuminColors.muted,
-                                  fontSize: 12,
-                                  fontStyle: FontStyle.italic,
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: LuminColors.panelLight,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 18),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            SocialButton(label: 'G', onTap: onGoogle),
-                          ],
-                        ),
+                        GoogleSection(onTap: onGoogle),
                         const Spacer(),
                         const SizedBox(height: 12),
                         Center(
@@ -165,6 +132,55 @@ class AuthScaffold extends StatelessWidget {
           },
         ),
       ),
+    );
+  }
+}
+
+/// Divisor "ou continue com" + botão do Google, usado no login e no cadastro.
+class GoogleSection extends StatelessWidget {
+  const GoogleSection({super.key, this.onTap});
+
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: Container(
+                height: 1,
+                color: LuminColors.panelLight,
+              ),
+            ),
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 10),
+              child: Text(
+                tr('ou continue com'),
+                style: TextStyle(
+                  color: LuminColors.muted,
+                  fontSize: 12,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ),
+            Expanded(
+              child: Container(
+                height: 1,
+                color: LuminColors.panelLight,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SocialButton(label: 'G', onTap: onTap),
+          ],
+        ),
+      ],
     );
   }
 }

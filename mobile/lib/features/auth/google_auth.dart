@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:mobile/core/theme/lumin_colors.dart';
+import 'package:mobile/features/shell/bootstrap_screen.dart';
 import 'package:mobile/main.dart';
 import 'package:mobile/shared/widgets/lumin_button.dart';
 import 'package:mobile/shared/widgets/lumin_field.dart';
@@ -100,6 +101,43 @@ class GoogleAuthService {
 
   static void disconnect() {
     GoogleSignIn.instance.disconnect();
+  }
+}
+
+/// Fluxo completo de "continuar com Google" (login ou cadastro), compartilhado
+/// entre as telas de login e cadastro. Em caso de sucesso abre o app;
+/// caso contrário devolve a mensagem de erro para exibir.
+Future<String?> continueWithGoogle(BuildContext context) async {
+  if (!GoogleAuthService.isConfigured) {
+    return tr('Login social ainda não configurado neste build.');
+  }
+  void goHome() {
+    Navigator.of(context).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const BootstrapScreen()),
+      (route) => false,
+    );
+  }
+
+  try {
+    final result = await GoogleAuthService.login();
+    if (!context.mounted) return null;
+    if (result.loggedIn) {
+      goHome();
+      return null;
+    }
+    final pending = result.pending;
+    if (pending == null) return tr('Não foi possível entrar com o Google.');
+    final created = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(builder: (_) => GoogleRegisterScreen(pending: pending)),
+    );
+    if (!context.mounted) return null;
+    if (created == true) {
+      goHome();
+      return null;
+    }
+    return tr('Cadastro com Google cancelado.');
+  } catch (e) {
+    return t('Falha no login social: $e', 'Social sign-in failed: $e');
   }
 }
 
